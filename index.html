@@ -4,95 +4,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Registration System</title>
-
+    <title>Acropolis Student Registration</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <header class="college-header">
+    <div class="container">
 
-    <h1>ACROPOLIS</h1>
+        <header class="college-header">
+            <h1>ACROPOLIS</h1>
+            <h2>Institute of Technology and Research</h2>
+            <p>Indore, Madhya Pradesh</p>
+        </header>
 
-    <h2>Institute of Technology and Research</h2>
+        <div class="page-title">
+            <h2>Student Registration</h2>
+            <p>Fill in your details to complete registration.</p>
+        </div>
 
-    <p>Indore, Madhya Pradesh</p>
+        <form id="registrationForm">
 
-</header>
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Enter your full name" required>
+            </div>
 
-<div class="page-title">
-    <h2>Student Registration</h2>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+            </div>
 
-    <p>Fill in your details to complete registration.</p>
-</div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="10-digit phone number"
+                    pattern="[0-9]{10}" maxlength="10" required>
+            </div>
 
-    <form id="registrationForm">
+            <div class="form-group">
+                <label for="course">Course</label>
+                <select id="course" required>
+                    <option value="" disabled selected>Select your course</option>
+                    <option value="B.Tech CSE">B.Tech CSE</option>
+                    <option value="B.Tech IT">B.Tech IT</option>
+                    <option value="B.Tech ECE">B.Tech ECE</option>
+                    <option value="B.Tech Mechanical">B.Tech Mechanical</option>
+                    <option value="B.Tech Civil">B.Tech Civil</option>
+                </select>
+            </div>
 
-        <label>Full Name:</label>
-        <input type="text" placeholder="Enter your full name" required>
+            <div class="form-group">
+                <label for="semester">Semester</label>
+                <select id="semester" required>
+                    <option value="" disabled selected>Select semester</option>
+                    <option value="1st Semester">1st Semester</option>
+                    <option value="2nd Semester">2nd Semester</option>
+                    <option value="3rd Semester">3rd Semester</option>
+                    <option value="4th Semester">4th Semester</option>
+                    <option value="5th Semester">5th Semester</option>
+                    <option value="6th Semester">6th Semester</option>
+                    <option value="7th Semester">7th Semester</option>
+                    <option value="8th Semester">8th Semester</option>
+                </select>
+            </div>
 
-        <br><br>
+            <button type="submit" id="submitBtn">Register Now</button>
 
-        <label>Email Address:</label>
-        <input type="email" placeholder="Enter your email" required>
+        </form>
 
-        <br><br>
+        <div id="successMessage" class="success-message" style="display: none;">
+            <div class="success-icon">✓</div>
+            <h2>Registration Submitted!</h2>
+            <p>
+                Your registration details have been submitted successfully.
+                Thank you for registering with Acropolis Institute of Technology and Research.
+            </p>
+            <p class="success-note">
+                Your registration request has been received.
+            </p>
+        </div>
 
-        <label>Phone Number:</label>
-        <input type="tel" placeholder="Enter your phone number"
-       pattern="[0-9]{10}" required>
-
-        <br><br>
-
-        <label>Course:</label>
-        <select required>
-            <option value="" disabled selected>Select Course</option>
-            <option>B.Tech</option>
-            <option>BCA</option>
-            <option>MCA</option>
-            <option>MBA</option>
-        </select>
-
-        <br><br>
-
-        <label>Semester:</label>
-        <select required>
-            <option value="" disabled selected>Select Semester</option>
-            <option>1</option>
-            <option>2</option>
-            <option>3</option>
-            <option>4</option>
-            <option>5</option>
-            <option>6</option>
-            <option>7</option>
-            <option>8</option>
-        </select>
-
-        <br><br>
-
-       <button type="submit" id="submitBtn">
-    Register Now
-        </button>
-
-    </form><div id="successMessage" class="success-message" style="display: none;">
-
-    <div class="success-icon">✓</div>
-
-    <h2>Registration Submitted!</h2>
-
-    <p>
-        Your registration details have been submitted successfully.
-        Thank you for registering with Acropolis Institute of Technology and Research.
-    </p>
-
-    <p class="success-note">
-        Your registration request has been received.
-    </p>
-
-</div>
-
-    <script src="script.js"></script>
+    </div>
 
 </body>
 </html>

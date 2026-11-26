@@ -7,79 +7,28 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f0f4f8;
-    padding: 40px 20px;
-}
-
-h1 {
-    text-align: center;
-    color: #173b68;
-    margin-bottom: 12px;
-}
-
-p {
-    text-align: center;
-    color: #555;
-    margin-bottom: 30px;
-}
-
-form {
-    background-color: white;
-    max-width: 500px;
-    margin: auto;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-}
-
-label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: bold;
+    background-color: #f2f5fa;
     color: #333;
+    padding: 40px 15px;
 }
 
-input, select {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 20px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 15px;
-
+.container {
+    max-width: 550px;
+    margin: auto;
     background-color: white;
-    color: #222;
-    color-scheme: light;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
 }
 
-input:focus, select:focus {
-    outline: none;
-    border-color: #2563eb;
-}
-
-button {
-    width: 100%;
-    padding: 13px;
-    background-color: #173b68;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-button:hover {
-    background-color: #2563eb;
-}
-
-/* Acropolis College Header */
-
+/* College Header */
 .college-header {
     text-align: center;
     background-color: #173b68;
     color: white;
     padding: 30px 15px;
-    margin: -40px -20px 35px;
+    margin: -30px -25px 35px;
+    border-radius: 12px 12px 0 0;
 }
 
 .college-header h1 {
@@ -97,7 +46,6 @@ button:hover {
 
 .college-header p {
     color: #dbeafe;
-    margin-bottom: 0;
 }
 
 .page-title {
@@ -111,9 +59,65 @@ button:hover {
 }
 
 .page-title p {
-    margin-bottom: 0;
+    color: #666;
+    font-size: 14px;
 }
-/* Registration Success Message */
+
+/* Form */
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: #333;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd5e0;
+    border-radius: 6px;
+    font-size: 15px;
+    background-color: white;
+    color: #222;
+    color-scheme: light;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #173b68;
+    box-shadow: 0 0 4px rgba(23, 59, 104, 0.2);
+}
+
+/* Submit Button */
+button {
+    width: 100%;
+    padding: 14px;
+    background-color: #173b68;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    background-color: #24558f;
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Success Message */
 .success-message {
     text-align: center;
     background: #ffffff;
@@ -161,16 +165,32 @@ button:hover {
         opacity: 0;
         transform: translateY(12px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
-#submitBtn:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
-}
 
-#submitBtn {
-    transition: 0.2s ease;
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .container {
+        padding: 25px 18px;
+    }
+
+    .college-header {
+        margin: -25px -18px 30px;
+    }
+
+    .college-header h1 {
+        font-size: 27px;
+    }
+
+    .college-header h2 {
+        font-size: 16px;
+    }
 }

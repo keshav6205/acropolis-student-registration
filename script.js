@@ -1,28 +1,30 @@
+
 const form = document.getElementById("registrationForm");
 const successMessage = document.getElementById("successMessage");
 const submitBtn = document.getElementById("submitBtn");
 
-const scriptURL = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
+const scriptURL = "https://script.google.com/macros/s/AKfycby01BzILeALfZz5I3IfYkruGPA-eBzjRaFADiG-U0qZuoQTEaOiKDypM9sfOTspZwAN3A/exec";
 
 let isSubmitting = false;
 
 form.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    if (isSubmitting) return;
+    // Prevent multiple submissions
+    if (isSubmitting) {
+        return;
+    }
 
     isSubmitting = true;
     submitBtn.disabled = true;
     submitBtn.textContent = "Submitting... Please wait";
 
-    const fields = form.querySelectorAll("input, select");
-
     const studentData = {
-        name: fields[0].value,
-        email: fields[1].value,
-        phone: fields[2].value,
-        course: fields[3].value,
-        semester: fields[4].value
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        course: document.getElementById("course").value,
+        semester: document.getElementById("semester").value
     };
 
     try {
@@ -35,18 +37,16 @@ form.addEventListener("submit", async function(event) {
             body: JSON.stringify(studentData)
         });
 
-        form.reset();
-submitBtn.disabled = false;
-submitBtn.textContent = "Register Now";
-
-successMessage.style.display = "block";
+        // Hide form and show success message
+        form.style.display = "none";
+        successMessage.style.display = "block";
 
     } catch (error) {
         isSubmitting = false;
         submitBtn.disabled = false;
         submitBtn.textContent = "Register Now";
 
-        alert("Submission failed. Please try again.");
+        alert("Something went wrong. Please try again.");
         console.error(error);
     }
 });
