@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="college-header">
+
+    <h1>ACROPOLIS</h1>
+
+    <h2>Institute of Technology and Research</h2>
+
+    <p>Indore, Madhya Pradesh</p>
+
+</header>
+
+<div class="page-title">
+    <h2>Student Registration</h2>
+
+    <p>Fill in your details to complete registration.</p>
+</div>
+
+    <form id="registrationForm">
+
+        <label>Full Name:</label>
+        <input type="text" placeholder="Enter your full name" required>
+
+        <br><br>
+
+        <label>Email Address:</label>
+        <input type="email" placeholder="Enter your email" required>
+
+        <br><br>
+
+        <label>Phone Number:</label>
+        <input type="tel" placeholder="Enter your phone number"
+       pattern="[0-9]{10}" required>
+
+        <br><br>
+
+        <label>Course:</label>
+        <select required>
+            <option value="" disabled selected>Select Course</option>
+            <option>B.Tech</option>
+            <option>BCA</option>
+            <option>MCA</option>
+            <option>MBA</option>
+        </select>
+
+        <br><br>
+
+        <label>Semester:</label>
+        <select required>
+            <option value="" disabled selected>Select Semester</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+            <option>6</option>
+            <option>7</option>
+            <option>8</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Register Now</button>
+
+    </form><div id="successMessage" class="success-message" style="display: none;">
+
+    <div class="success-icon">✓</div>
+
+    <h2>Registration Submitted!</h2>
+
+    <p>
+        Your registration details have been submitted successfully.
+        Thank you for registering with Acropolis Institute of Technology and Research.
+    </p>
+
+    <p class="success-note">
+        Your registration request has been received.
+    </p>
+
+</div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
