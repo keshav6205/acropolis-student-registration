@@ -166,3 +166,11 @@ button:hover {
         transform: translateY(0);
     }
 }
+#submitBtn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+#submitBtn {
+    transition: 0.2s ease;
+}

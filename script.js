@@ -1,10 +1,19 @@
 const form = document.getElementById("registrationForm");
 const successMessage = document.getElementById("successMessage");
+const submitBtn = document.getElementById("submitBtn");
 
-const scriptURL = "https://script.google.com/macros/s/AKfycby01BzILeALfZz5I3IfYkruGPA-eBzjRaFADiG-U0qZuoQTEaOiKDypM9sfOTspZwAN3A/exec";
+const scriptURL = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
+
+let isSubmitting = false;
 
 form.addEventListener("submit", async function(event) {
     event.preventDefault();
+
+    if (isSubmitting) return;
+
+    isSubmitting = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting... Please wait";
 
     const fields = form.querySelectorAll("input, select");
 
@@ -26,11 +35,18 @@ form.addEventListener("submit", async function(event) {
             body: JSON.stringify(studentData)
         });
 
-        form.style.display = "none";
-        successMessage.style.display = "block";
+        form.reset();
+submitBtn.disabled = false;
+submitBtn.textContent = "Register Now";
+
+successMessage.style.display = "block";
 
     } catch (error) {
-        alert("Something went wrong. Please try again.");
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Register Now";
+
+        alert("Submission failed. Please try again.");
         console.error(error);
     }
 });
